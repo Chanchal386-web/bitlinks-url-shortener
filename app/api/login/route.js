@@ -1,0 +1,47 @@
+import clientPromise from "@/lib/mongodb";
+import bcrypt from "bcryptjs";
+
+export async function POST(request) {
+  try {
+    const { email, password } = await request.json();
+
+    const client = await clientPromise;
+    const db = client.db("bitlinks");
+    const users = db.collection("users");
+
+    // User check
+    const user = await users.findOne({ email });
+
+    if (!user) {
+      return Response.json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // Password check
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return Response.json({
+        success: false,
+        message: "Invalid password",
+      });
+    }
+
+    return Response.json({
+      success: true,
+      message: "Login successful",
+      user: {
+        name: user.name,
+        email: user.email,
+      },
+    });
+
+  } catch (error) {
+    return Response.json({
+      success: false,
+      message: "Something went wrong",
+    });
+  }
+}
