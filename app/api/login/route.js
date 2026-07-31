@@ -38,10 +38,12 @@ export async function POST(request) {
       },
     });
 
-  } catch (error) {
-    return Response.json({
-      success: false,
-      message: "Something went wrong",
-    });
-  }
+  } 
+  catch (error) {
+  console.log(error);
+  return Response.json({
+    success: false,
+    message: error.message,
+  });
+}
 }
