@@ -40,12 +40,16 @@ export async function POST(request) {
       message: "Short URL generated successfully",
     });
 
-  } catch (error) {
-    console.log(error);
+  } 
+   catch (error) {
+    console.log("GENERATE ERROR:", error);
 
-    return Response.json({
-      success: false,
-      message: "Something went wrong",
-    });
+    return Response.json(
+      {
+        success: false,
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }

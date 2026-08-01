@@ -20,7 +20,6 @@ export async function POST(request) {
     }
 
     // Password check
-    // Password check
     console.log("Entered Password:", password);
     console.log("Stored Password:", user.password);
 
@@ -44,8 +43,7 @@ export async function POST(request) {
       },
     });
 
-  }
-  catch (error) {
+  } catch (error) {
     console.log(error);
     return Response.json({
       success: false,
