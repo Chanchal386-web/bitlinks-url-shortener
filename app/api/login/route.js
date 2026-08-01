@@ -20,7 +20,13 @@ export async function POST(request) {
     }
 
     // Password check
+    // Password check
+    console.log("Entered Password:", password);
+    console.log("Stored Password:", user.password);
+
     const isMatch = await bcrypt.compare(password, user.password);
+
+    console.log("Password Match:", isMatch);
 
     if (!isMatch) {
       return Response.json({
@@ -38,12 +44,12 @@ export async function POST(request) {
       },
     });
 
-  } 
+  }
   catch (error) {
-  console.log(error);
-  return Response.json({
-    success: false,
-    message: error.message,
-  });
-}
+    console.log(error);
+    return Response.json({
+      success: false,
+      message: error.message,
+    });
+  }
 }
